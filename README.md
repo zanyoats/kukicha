@@ -27,6 +27,10 @@ Open http://localhost:4533 and sign in with your passphrase.
 
 Kukicha creates its configuration file and database on first startup.
 
+For Discogs metadata lookups, generate a personal access token in your
+[Discogs developer settings](https://www.discogs.com/settings/developers).
+Set `DISCOGS_TOKEN` in the environment that starts Kukicha.
+
 Run `./kukicha --help` to see the configuration location and setup
 instructions. Running with any argument displays help without starting
 the server or creating files.

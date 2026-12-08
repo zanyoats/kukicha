@@ -13,6 +13,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"strings"
 	"time"
 
@@ -40,9 +41,23 @@ func NewClient(config app.ProviderLookupConfig, artworkMaxBytes int64) *Client {
 				if len(via) >= 10 {
 					return errors.New("too many redirects")
 				}
-				return validateRemoteURL(r.URL)
+				if err := validateRemoteURL(r.URL); err != nil {
+					return err
+				}
+				setDiscogsAuth(r)
+				return nil
 			},
 		},
+	}
+}
+
+// Redirects can inherit Authorization, including redirects to a subdomain.
+func setDiscogsAuth(req *http.Request) {
+	req.Header.Del("Authorization")
+	if req.URL.Scheme == "https" && strings.EqualFold(req.URL.Host, "api.discogs.com") {
+		if token := strings.TrimSpace(os.Getenv("DISCOGS_TOKEN")); token != "" {
+			req.Header.Set("Authorization", "Discogs token="+token)
+		}
 	}
 }
 
@@ -84,6 +99,7 @@ func (c *Client) get(ctx context.Context, rawURL string, maxBytes int64) ([]byte
 			return nil, 0, err
 		}
 		req.Header.Set("User-Agent", app.UserAgent)
+		setDiscogsAuth(req)
 		c.nextRequest = time.Now().Add(c.lookupInterval)
 		resp, err := c.HTTP.Do(req)
 		if err != nil {

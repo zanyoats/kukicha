@@ -49,6 +49,10 @@ Required environment variables
 Set both variables in the environment that starts Kukicha. For example, in a shell:
   export KUKICHA_PASSPHRASE='replace with your own passphrase'
   export KUKICHA_JWT_SECRET='paste the generated key here'
+
+Discogs metadata lookups (optional)
+  DISCOGS_TOKEN        Generate a personal access token at https://www.discogs.com/settings/developers
+                       and set it in the environment that starts Kukicha.
 `, auth.MaxPassphraseBytes)
 
 	dir, err := os.UserConfigDir()
