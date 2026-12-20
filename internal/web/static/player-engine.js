@@ -95,7 +95,10 @@ function playerEngineCompiler(up, audio) {
             ? `Now playing "${track.title}"`
             : "Kukicha";
         const title = pageTitlePrefix() + suffix;
-        if (document.title !== title) document.title = title;
+        // Compare raw text because document.title collapses whitespace.
+        if (document.head.querySelector("title")?.textContent !== title) {
+            document.title = title;
+        }
     };
     // Unpoly can restore page or overlay titles independently of playback.
     const titleObserver = new MutationObserver(updateDocumentTitle);
