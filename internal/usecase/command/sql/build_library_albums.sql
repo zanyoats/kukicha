@@ -87,7 +87,7 @@ SELECT
     plays.played_at,
     artist_sort.first_artist,
     COALESCE(MAX(CASE WHEN field = 'format' THEN value END), :unknown_item),
-    MAX(CASE WHEN field = 'album' THEN value END),
+    COALESCE(amendments.title, MAX(CASE WHEN field = 'album' THEN value END)),
     CAST(MAX(CASE WHEN field = 'disc_count' THEN value END) AS INTEGER),
     MAX(CASE WHEN field = 'release_date' THEN value END),
     MAX(CASE WHEN field = 'original_release_date' THEN value END),
@@ -103,6 +103,7 @@ SELECT
 FROM album_keys
 JOIN library_album_ids AS ids
     ON ids.album_key = album_keys.album_key
+LEFT JOIN album_amendments AS amendments ON amendments.album_key = ids.album_key
 LEFT JOIN album_artist_sort AS artist_sort
     ON artist_sort.album_key = album_keys.album_key
 LEFT JOIN album_plays AS plays

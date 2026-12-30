@@ -33,7 +33,7 @@ SELECT
     s.file_mtime_unix_nano,
     s.duration_seconds,
     s.track_metadata,
-    json_extract(normalized.normalized_metadata, '$.track_display'),
+    COALESCE(amendments.title, json_extract(normalized.normalized_metadata, '$.track_display')),
     json_extract(normalized.normalized_metadata, '$.raw_track_artist_displays'),
     NULLIF(json_extract(s.track_metadata, '$.work'), ''),
     NULLIF(json_extract(s.track_metadata, '$.grouping'), ''),
@@ -41,13 +41,14 @@ SELECT
     NULLIF(json_extract(s.track_metadata, '$.movement_number'), 0),
     NULLIF(json_extract(s.track_metadata, '$.movement_count'), 0),
     NULLIF(json_extract(s.track_metadata, '$.show_movement'), 0),
-    NULLIF(json_extract(s.track_metadata, '$.track_number'), 0),
-    NULLIF(json_extract(s.track_metadata, '$.disc_number'), 0)
+    COALESCE(amendments.track_number, NULLIF(json_extract(s.track_metadata, '$.track_number'), 0)),
+    COALESCE(amendments.disc_number, NULLIF(json_extract(s.track_metadata, '$.disc_number'), 0))
 FROM scan_tracks AS s
 JOIN scan_track_normalized_metadata AS normalized
     ON normalized.root_pos = s.root_pos AND normalized.path = s.path
 JOIN library_track_ids AS track_ids
     ON track_ids.path = s.path
+LEFT JOIN track_amendments AS amendments ON amendments.track_id = track_ids.id
 JOIN library_roots AS roots
     ON roots.config_id = s.config_id
 JOIN library_album_ids AS album_ids

@@ -140,6 +140,8 @@ func NewWebRouter(
 		router.showSearch,
 	)
 	mux.HandleFunc(exactPattern(http.MethodGet, urls.UnrecognizedTracks), router.showUnrecognizedTracks)
+	mux.HandleFunc(exactPattern(http.MethodGet, urls.Amendments), router.showAmendments)
+	mux.HandleFunc(exactPattern(http.MethodPut, urls.SaveAmendments), router.saveAmendments)
 	mux.HandleFunc(exactPattern(http.MethodPatch, urls.UpdateUnrecognizedTrack), router.updateUnrecognizedTrack)
 	mux.HandleFunc(
 		exactPattern(http.MethodGet, urls.ArtistRules),

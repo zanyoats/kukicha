@@ -14,6 +14,9 @@ import (
 //go:embed sql/migration_001.sql
 var migration001SQL string
 
+//go:embed sql/migration_002.sql
+var migration002SQL string
+
 //go:embed sql/get_user_version.sql
 var getUserVersionSQL string
 
@@ -34,6 +37,7 @@ var migrations = []migration{
 		// as a SQL string literal before substituting it into the initial schema.
 		sql: strings.ReplaceAll(migration001SQL, "{{unknown_item}}", "'"+strings.ReplaceAll(app.UnknownItem, "'", "''")+"'"),
 	},
+	{version: 2, comment: "add album and track amendments", sql: migration002SQL},
 }
 
 func Migrate(ctx context.Context, writerDb *sql.DB) error {

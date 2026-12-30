@@ -30,6 +30,8 @@ type URLs struct {
 	DropRoot                string
 	RestoreRoot             string
 	MetadataOverrides       string
+	Amendments              string
+	SaveAmendments          string
 	ListeningData           string
 	ListeningSummary        string
 	ListeningChart          string
@@ -82,6 +84,8 @@ func NewURLs(basePath string) URLs {
 		DropRoot:                api + "/roots/drop/",
 		RestoreRoot:             api + "/roots/restore/",
 		MetadataOverrides:       app + "/metadataOverrides/",
+		Amendments:              app + "/amendments/",
+		SaveAmendments:          api + "/albums/amendments/",
 		ListeningData:           app + "/listeningData/",
 		ListeningSummary:        app + "/listeningData/summary/",
 		ListeningChart:          app + "/listeningData/chart/",
@@ -182,6 +186,11 @@ func (u URLs) JobEntryURL(id int64) string {
 func (u URLs) AlbumSidecarsURL(id int64) string {
 	return u.AlbumSidecars + "?album_id=" + strconv.FormatInt(id, 10)
 }
+
+func (u URLs) AlbumAmendmentsURL(id int64) string {
+	return u.Amendments + "?album_id=" + strconv.FormatInt(id, 10)
+}
+
 func (u URLs) SidecarFileURL(id int64) string {
 	return u.SidecarFile + "?sidecar_id=" + strconv.FormatInt(id, 10)
 }

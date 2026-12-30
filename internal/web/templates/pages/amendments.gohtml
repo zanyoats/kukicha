@@ -1,0 +1,69 @@
+{{define "title"}}Metadata Amendments{{end}}
+
+{{define "body"}}
+<body class="config-document">
+    <main class="config-standalone" up-main>
+        <nav aria-label="Configuration navigation">
+            {{if .Album}}<a href="{{.URLs.AlbumURL .Album.ID}}">Back to album</a>
+            {{else}}<a href="{{.URLs.Home}}">Back to Home</a>{{end}}
+        </nav>
+        {{template "page-content" .}}
+    </main>
+</body>
+{{end}}
+
+{{define "page-content"}}
+<article class="config-page amendments-page">
+    {{template "page-header" .}}
+    <aside class="alert alert-info">
+        <p>Saved amendments apply on the next <span class="action-with-info"><button type="button" class="inline-action" data-library-job-submit="{{.URLs.SubmitJob}}">Rebuild</button>{{template "job-help-trigger" "rebuild"}}</span>. Audio files and original tags stay unchanged.</p>
+    </aside>
+    {{template "rebuild-job-help" .}}
+    {{with .Album}}
+    <p>Leave a field blank to use its original value. Changing the album title keeps the same tracks grouped together.</p>
+    <form data-amendments="{{.ID}}" action="{{$.URLs.SaveAmendments}}" autocomplete="off">
+        <fieldset>
+            <label class="form-field">Album title
+                <input name="album_title" value="{{.Title}}" placeholder="{{.OriginalTitle}}">
+            </label>
+            {{range .Tracks}}
+            <div class="amendment-track" data-amendment-track="{{.ID}}" role="group" aria-labelledby="file-{{.ID}}">
+                <div class="amendment-original">
+                    <strong id="file-{{.ID}}">{{.Filename}}</strong>
+                    <p>{{with .OriginalDiscNumber}}Disc {{.}} · {{end}}{{with .OriginalTrackNumber}}Track {{.}} · {{end}}{{if .OriginalTitle}}{{.OriginalTitle}}{{else}}No title tag{{end}}</p>
+                </div>
+                <label class="form-field">Track title
+                    <input name="title" value="{{.Title}}" placeholder="{{.OriginalTitle}}">
+                </label>
+                <label class="form-field">Track #
+                    <input name="track_number" type="number" min="1" step="1" value="{{with .TrackNumber}}{{.}}{{end}}" placeholder="{{with .OriginalTrackNumber}}{{.}}{{end}}">
+                </label>
+                <label class="form-field">Disc #
+                    <input name="disc_number" type="number" min="1" step="1" value="{{with .DiscNumber}}{{.}}{{end}}" placeholder="{{with .OriginalDiscNumber}}{{.}}{{end}}">
+                </label>
+            </div>
+            {{end}}
+            <div class="amendment-actions">
+                <button class="action-button" type="submit">Save amendments</button>
+                <button class="action-button" type="reset">Discard changes</button>
+                <button class="action-button" type="button" data-clear-amendments>Clear all fields</button>
+                <p role="status"></p>
+                <p role="alert" class="alert alert-error" hidden></p>
+            </div>
+        </fieldset>
+    </form>
+    <a href="{{$.URLs.Amendments}}" up-follow up-target=".amendments-page" up-history="false">All amended albums</a>
+    {{else}}
+    <p>To add amendments, open an album and choose <strong>Amend metadata</strong>.</p>
+    <ul class="amended-albums">
+        {{range .Albums}}
+        <li><a href="{{$.URLs.AlbumAmendmentsURL .ID}}" up-follow up-target=".amendments-page" up-history="false">
+            <strong>{{.Artist}}</strong> · {{.Title}}{{if and .SavedTitle (ne .Title .SavedTitle)}} → {{.SavedTitle}}{{end}}
+        </a></li>
+        {{else}}
+        <li>No available albums have saved amendments.</li>
+        {{end}}
+    </ul>
+    {{end}}
+</article>
+{{end}}
