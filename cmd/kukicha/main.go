@@ -208,6 +208,7 @@ func run() error {
 	)
 	defer stop()
 
+	scrobbles := command.NewScrobbleRecorder(db)
 	server := &http.Server{
 		// alert long-running SSE handlers if parent `ctx` is interrupted,
 		// otherwise server. Shutdown will never succeed on its own.
@@ -218,6 +219,7 @@ func run() error {
 			conf.Settings.Server.AppBasePath,
 			renderer,
 			db,
+			scrobbles,
 			conf.Settings.UI.PerPage,
 			conf.Settings.Radio.MinTracks,
 			conf.Settings.UI.DefaultAlbumSort,
@@ -278,6 +280,9 @@ func run() error {
 		shutdownErr = errors.Join(shutdownErr, server.Close())
 	}
 	slog.Info("http stopped")
+	if err := scrobbles.Shutdown(shutdownCtx); err != nil {
+		shutdownErr = errors.Join(shutdownErr, fmt.Errorf("drain pending playback: %w", err))
+	}
 
 	// Wait for both sevices to end
 	processorOrHTTPErr := <-done

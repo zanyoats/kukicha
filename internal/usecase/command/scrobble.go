@@ -30,35 +30,43 @@ type ScrobbleRequest struct {
 	Submission *bool `json:"submission"`
 }
 
-func RecordScrobble(ctx context.Context, db *sql.DB, input ScrobbleRequest) error {
-	if input.ID <= 0 || input.Time <= 0 || input.Submission == nil {
-		return ErrInvalidScrobble
-	}
+type scrobble struct {
+	trackID   int64
+	playedAt  int64
+	completed bool
+	verified  bool
+}
+
+func (s *scrobble) record(ctx context.Context, db *sql.DB) error {
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return err
 	}
 	defer tx.Rollback()
 	var exists bool
-	// Accept retries even if the track has since disappeared from the library.
+	// Read first on every attempt. In WAL mode a competing writer can then
+	// fail the write upgrade promptly, freeing the connection for readers.
 	err = tx.QueryRowContext(ctx, scrobbleTrackExistsSQL,
-		input.ID, input.ID, input.Time, input.ID, input.Time).Scan(&exists)
+		s.trackID, s.trackID, s.playedAt, s.trackID, s.playedAt).Scan(&exists)
 	if err != nil {
 		return err
 	}
-	if !exists {
+	// A rebuild can remove a verified track while its play is queued.
+	// The stable library_track_ids row still backs the playback history.
+	if !exists && !s.verified {
 		return ErrScrobbleTrackNotFound
 	}
-	if *input.Submission {
-		if _, err = tx.ExecContext(ctx, recordScrobbleSQL, input.ID, input.Time); err != nil {
+	s.verified = true
+	if s.completed {
+		if _, err = tx.ExecContext(ctx, recordScrobbleSQL, s.trackID, s.playedAt); err != nil {
 			return err
 		}
 		if _, err = tx.ExecContext(ctx, recordAlbumPlayedAtSQL,
-			sql.Named("track_id", input.ID), sql.Named("played_at", input.Time)); err != nil {
+			sql.Named("track_id", s.trackID), sql.Named("played_at", s.playedAt)); err != nil {
 			return err
 		}
 	}
-	if _, err = tx.ExecContext(ctx, recordNowPlayingSQL, input.ID, input.Time, *input.Submission); err != nil {
+	if _, err = tx.ExecContext(ctx, recordNowPlayingSQL, s.trackID, s.playedAt, s.completed); err != nil {
 		return err
 	}
 	return tx.Commit()

@@ -14,6 +14,7 @@ import (
 	"github.com/zanyoats/kukicha/internal/auth"
 	"github.com/zanyoats/kukicha/internal/processor"
 	"github.com/zanyoats/kukicha/internal/upload"
+	"github.com/zanyoats/kukicha/internal/usecase/command"
 	"github.com/zanyoats/kukicha/internal/usecase/query"
 )
 
@@ -36,6 +37,7 @@ type webRouter struct {
 	urls                      URLs
 	renderer                  Renderer
 	db                        *sql.DB
+	scrobbles                 *command.ScrobbleRecorder
 	processor                 JobProcessor
 	notifications             NotificationSubscriber
 	radioMinTracks            int64
@@ -51,6 +53,7 @@ func NewWebRouter(
 	basePath string,
 	renderer Renderer,
 	db *sql.DB,
+	scrobbles *command.ScrobbleRecorder,
 	perPage int,
 	radioMinTracks int64,
 	defaultAlbumSort app.AlbumSort,
@@ -74,6 +77,7 @@ func NewWebRouter(
 		urls:                      urls,
 		renderer:                  renderer,
 		db:                        db,
+		scrobbles:                 scrobbles,
 		processor:                 jobProcessor,
 		notifications:             notifications,
 		perPage:                   perPage,
