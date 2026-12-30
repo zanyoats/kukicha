@@ -53,7 +53,7 @@
                 <fieldset>
                     <div class="form-field">
                         <label for="metadata-url-{{.ID}}">Source URL</label>
-                        <input id="metadata-url-{{.ID}}" type="url" name="url" value="{{.OverrideURL}}" required aria-describedby="metadata-error-{{.ID}}" placeholder="https://www.discogs.com/release/…" />
+                        <input id="metadata-url-{{.ID}}" type="url" name="url" autocomplete="off" value="{{.OverrideURL}}" required aria-describedby="metadata-error-{{.ID}}" placeholder="https://www.discogs.com/release/…" />
                     </div>
                     <div class="split-rule-actions">
                         <button type="submit">Save</button>

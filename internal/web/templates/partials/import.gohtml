@@ -39,27 +39,27 @@
             <div class="add-source-fields" data-add-source="folder">
                 <div class="add-destination">
                     <label for="add-folder">Server folder path (required)</label>
-                    <input id="add-folder" name="folder" type="text" placeholder="/path/to/music" required disabled>
+                    <input id="add-folder" name="folder" type="text" autocomplete="off" placeholder="/path/to/music" required disabled>
                     <p class="text-secondary">An absolute folder path on the server running Kukicha.</p>
                 </div>
             </div>
             <div class="add-source-fields" data-add-source="remote" hidden>
                 <div class="add-destination">
                     <label for="add-endpoint">Bucket endpoint (required)</label>
-                    <input id="add-endpoint" name="endpoint_url" type="url" placeholder="https://s3.example.com" required disabled>
+                    <input id="add-endpoint" name="endpoint_url" type="url" autocomplete="off" placeholder="https://s3.example.com" required disabled>
                 </div>
                 <div class="add-destination">
                     <label for="add-bucket">Bucket (required)</label>
-                    <input id="add-bucket" name="bucket" type="text" required disabled>
+                    <input id="add-bucket" name="bucket" type="text" autocomplete="off" required disabled>
                 </div>
                 <div class="add-destination">
                     <label for="add-prefix">Prefix (optional)</label>
-                    <input id="add-prefix" name="prefix" type="text" placeholder="music/" disabled>
+                    <input id="add-prefix" name="prefix" type="text" autocomplete="off" placeholder="music/" disabled>
                     <p class="text-secondary">Use a trailing slash for a folder tree. Leave empty to scan the whole bucket.</p>
                 </div>
                 <div class="add-destination">
                     <label for="add-region">Region (required)</label>
-                    <input id="add-region" name="region" type="text" placeholder="us-east-1" required disabled>
+                    <input id="add-region" name="region" type="text" autocomplete="off" placeholder="us-east-1" required disabled>
                 </div>
                 <div class="add-destination">
                     <label for="add-addressing">Addressing style (optional)</label>

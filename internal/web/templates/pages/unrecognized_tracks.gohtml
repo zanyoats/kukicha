@@ -31,11 +31,11 @@
                     </div>
                     <div class="form-field">
                         <label for="unrecognized-album-{{.Index}}">Album</label>
-                        <input id="unrecognized-album-{{.Index}}" name="album" value="{{.Album}}" required aria-describedby="unrecognized-error-{{.Index}}" />
+                        <input id="unrecognized-album-{{.Index}}" name="album" autocomplete="off" value="{{.Album}}" required aria-describedby="unrecognized-error-{{.Index}}" />
                     </div>
                     <div class="form-field">
                         <label for="unrecognized-artists-{{.Index}}">Artists (one per line)</label>
-                        <textarea id="unrecognized-artists-{{.Index}}" name="artists" rows="3" required aria-describedby="unrecognized-error-{{.Index}}">{{.ArtistText}}</textarea>
+                        <textarea id="unrecognized-artists-{{.Index}}" name="artists" autocomplete="off" rows="3" required aria-describedby="unrecognized-error-{{.Index}}">{{.ArtistText}}</textarea>
                     </div>
                     <div class="unrecognized-track-actions">
                         <button type="submit">Save</button>

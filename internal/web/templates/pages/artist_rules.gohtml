@@ -90,7 +90,7 @@
             <form class="split-rule-form" id="split-form-{{$index}}" data-split-form hidden>
                 <fieldset>
                     <label for="split-artists-{{$index}}">Mapped artists (one per line)</label>
-                    <textarea id="split-artists-{{$index}}" rows="3" required aria-describedby="split-error-{{$index}}"></textarea>
+                    <textarea id="split-artists-{{$index}}" autocomplete="off" rows="3" required aria-describedby="split-error-{{$index}}"></textarea>
                     <div class="split-rule-actions">
                         <button type="submit">Save</button>
                         <button type="button" data-split-delete {{if not .HasRule}}hidden{{end}}>Delete rule</button>

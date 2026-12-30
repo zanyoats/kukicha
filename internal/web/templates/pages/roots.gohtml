@@ -155,7 +155,7 @@
     {{if not .Editing}}
     <div class="add-destination">
         <label for="root-id">Logical ID (required)</label>
-        <input id="root-id" name="id" value="{{.Form.ID}}" required>
+        <input id="root-id" name="id" autocomplete="off" value="{{.Form.ID}}" required>
         <p class="text-secondary">A unique, case-sensitive name for this storage location.</p>
     </div>
     {{end}}
@@ -175,7 +175,7 @@
     <div class="add-source-fields" data-root-panel="local">
         <div class="add-destination">
             <label for="root-path">Server folder path (required)</label>
-            <input id="root-path" name="path" value="{{with .Form.Path}}{{.}}{{end}}" required>
+            <input id="root-path" name="path" autocomplete="off" value="{{with .Form.Path}}{{.}}{{end}}" required>
             <p class="text-secondary">Use an absolute path, ~/ for the server account’s home, or a path relative to the configuration directory. New folders are created automatically when adding a storage location.</p>
         </div>
     </div>
@@ -188,23 +188,23 @@
                     up-class="info-popup" up-position="bottom" up-align="left"
                     up-history="false" up-dismissible="key outside"><span aria-hidden="true">[?]</span></button>
             </div>
-            <input id="root-endpoint_url" name="endpoint_url" value="{{with .Form.EndpointURL}}{{.}}{{end}}" required>
+            <input id="root-endpoint_url" name="endpoint_url" autocomplete="off" value="{{with .Form.EndpointURL}}{{.}}{{end}}" required>
         </div>
         <div class="add-destination">
             <label for="root-bucket">Bucket (required)</label>
-            <input id="root-bucket" name="bucket" value="{{with .Form.Bucket}}{{.}}{{end}}" required>
+            <input id="root-bucket" name="bucket" autocomplete="off" value="{{with .Form.Bucket}}{{.}}{{end}}" required>
         </div>
         <div class="add-destination">
             <label for="root-prefix">Prefix (optional)</label>
-            <input id="root-prefix" name="prefix" value="{{with .Form.Prefix}}{{.}}{{end}}" >
+            <input id="root-prefix" name="prefix" autocomplete="off" value="{{with .Form.Prefix}}{{.}}{{end}}">
         </div>
         <div class="add-destination">
             <label for="root-region">Region (optional)</label>
-            <input id="root-region" name="region" value="{{with .Form.Region}}{{.}}{{end}}" >
+            <input id="root-region" name="region" autocomplete="off" value="{{with .Form.Region}}{{.}}{{end}}">
         </div>
         <div class="add-destination">
             <label for="root-profile">AWS profile on the server (optional)</label>
-            <input id="root-profile" name="profile" value="{{with .Form.Profile}}{{.}}{{end}}" >
+            <input id="root-profile" name="profile" autocomplete="off" value="{{with .Form.Profile}}{{.}}{{end}}">
         </div>
         <div class="add-destination">
             <label for="root-addressing">Addressing style (optional)</label>
