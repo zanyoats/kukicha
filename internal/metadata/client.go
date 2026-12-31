@@ -1,15 +1,10 @@
 package metadata
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"image"
-	_ "image/gif"
-	_ "image/jpeg"
-	_ "image/png"
 	"io"
 	"net/http"
 	"net/url"
@@ -18,7 +13,7 @@ import (
 	"time"
 
 	"github.com/zanyoats/kukicha/internal/app"
-	_ "golang.org/x/image/webp"
+	"github.com/zanyoats/kukicha/internal/artworkimage"
 )
 
 // Client is used sequentially by a build, with separate pacing for each provider.
@@ -217,7 +212,7 @@ func (c *Client) Artwork(ctx context.Context, rawURL string) (data []byte, missi
 	if !strings.HasPrefix(contentType, "image/") {
 		return nil, false, fmt.Errorf("artwork response has unsupported content type %q", contentType)
 	}
-	cfg, _, err := image.DecodeConfig(bytes.NewReader(data))
+	cfg, err := artworkimage.DecodeConfig(data)
 	if err != nil {
 		return nil, false, fmt.Errorf("decode cover dimensions: %w", err)
 	}

@@ -37,10 +37,16 @@ the server or creating files.
 
 ## Development
 
-Go and ICU development libraries are required.
+Building from source requires Go, a C compiler, ICU and libjpeg-turbo 3 or
+newer with the TurboJPEG headers and library. On macOS, install the native
+libraries with `brew install icu4c jpeg-turbo`.
 
 ```sh
 make run
 ```
 
 The original Python prototype is available at the `python-prototype` tag.
+
+Kukicha uses [libjpeg-turbo](libjpeg-turbo-LICENSE.txt) for cover images
+that Go's JPEG decoder cannot read. This software is based in part on the
+work of the Independent JPEG Group.

@@ -30,9 +30,9 @@ jobs:
         uses: jirutka/setup-alpine@v1
         with:
           branch: v3.23
-          packages: build-base go icu icu-dev icu-static icu-data-full
+          packages: build-base go icu icu-dev icu-static icu-data-full libjpeg-turbo-dev libjpeg-turbo-static
 
-      - name: Build Kukicha with static SQLite and ICU
+      - name: Build static Kukicha executable
         if: runner.os == 'Linux'
         shell: alpine.sh {0}
         run: |
@@ -58,20 +58,22 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Install ICU build libraries
+      - name: Install ICU and libjpeg-turbo build libraries
         if: runner.os == 'macOS'
-        run: brew install icu4c
+        run: brew install icu4c jpeg-turbo
 
       - name: Build Apple Silicon executable
         if: runner.os == 'macOS'
         run: |
           set -euo pipefail
           icu=$(brew --prefix icu4c)
+          jpeg=$(brew --prefix jpeg-turbo)
           static=$(mktemp -d)
-          # Give SQLite's -licu flags a directory containing only static archives.
+          # Prefer static archives over Homebrew's dynamic libraries.
           ln -s "$icu"/lib/libicu{uc,i18n,data}.a "$static/"
+          ln -s "$jpeg/lib/libturbojpeg.a" "$static/"
           export CGO_ENABLED=1 GOARCH=arm64
-          export CGO_CFLAGS="-I$icu/include"
+          export CGO_CFLAGS="-I$icu/include -I$jpeg/include"
           export CGO_LDFLAGS="-L$static -licudata -lc++"
           mkdir -p dist
           go build -mod=readonly -trimpath \
@@ -95,7 +97,7 @@ jobs:
           trap - EXIT
 
       - name: Package executable
-        run: tar -czf kukicha-${{ matrix.target }}.tar.gz -C dist kukicha
+        run: tar -czf kukicha-${{ matrix.target }}.tar.gz libjpeg-turbo-LICENSE.txt -C dist kukicha
 
       - uses: actions/upload-artifact@v4
         with:

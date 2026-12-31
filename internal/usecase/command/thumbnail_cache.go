@@ -9,14 +9,13 @@ import (
 	"errors"
 	"fmt"
 	"image"
-	_ "image/gif"
 	"image/jpeg"
 	"image/png"
 
 	"github.com/zanyoats/kukicha/internal/app"
+	"github.com/zanyoats/kukicha/internal/artworkimage"
 
 	"golang.org/x/image/draw"
-	_ "golang.org/x/image/webp"
 )
 
 //go:embed sql/thumbnail_cache_widths.sql
@@ -72,7 +71,7 @@ func CacheArtworkThumbnails(
 		return name, nil
 	}
 
-	decoded, sourceFormat, err := image.Decode(bytes.NewReader(sourceBytes))
+	decoded, sourceFormat, err := artworkimage.Decode(sourceBytes)
 	if err != nil {
 		err := fmt.Errorf("%w: decode image: %v", errInvalidArtwork, err)
 

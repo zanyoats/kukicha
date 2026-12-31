@@ -7,6 +7,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"image/jpeg"
+	"log/slog"
 
 	"github.com/zanyoats/kukicha/internal/app"
 	"github.com/zanyoats/kukicha/internal/metadata"
@@ -159,17 +161,21 @@ func stageAlbumScanOverrides(ctx context.Context, conn *sql.Conn, conf *app.AppC
 		}
 		if !value.ArtworkComplete && enabled {
 			data, missing, artworkErr := client.Artwork(ctx, value.ArtworkURL)
+			level := slog.LevelError
 			if artworkErr == nil && !missing {
 				value.ThumbnailCacheName, artworkErr = CacheArtworkThumbnails(ctx, conn, data, "external album cover", "", source.SourceURL)
 				if artworkErr == nil && value.ThumbnailCacheName == "" {
+					level = slog.LevelWarn
 					artworkErr = fmt.Errorf("cover could not be resized")
 				}
+			} else if _, unsupported := errors.AsType[jpeg.UnsupportedError](artworkErr); unsupported {
+				level = slog.LevelWarn
 			}
 			if ctx.Err() != nil {
 				return ctx.Err()
 			}
 			if artworkErr != nil {
-				app.JobLogger(ctx).ErrorContext(ctx, "album override artwork failed; using ordinary artwork", "album_key", albumKey, "source_url", source.SourceURL, "error", artworkErr)
+				app.JobLogger(ctx).Log(ctx, level, "album override artwork failed; using ordinary artwork", "album_key", albumKey, "source_url", source.SourceURL, "error", artworkErr)
 			} else {
 				value.ArtworkComplete = true
 			}

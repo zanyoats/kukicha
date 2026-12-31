@@ -1,14 +1,9 @@
 package artwork
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"fmt"
-	"image"
-	_ "image/gif"
-	_ "image/jpeg"
-	_ "image/png"
 	"io"
 	"net/http"
 	"net/url"
@@ -17,7 +12,7 @@ import (
 	"time"
 
 	"github.com/zanyoats/kukicha/internal/app"
-	_ "golang.org/x/image/webp"
+	"github.com/zanyoats/kukicha/internal/artworkimage"
 )
 
 type HTTPDoer interface {
@@ -424,7 +419,7 @@ func (c *ITunesClient) fetchArtworkCandidate(
 			)
 		}
 
-		config, _, err := image.DecodeConfig(bytes.NewReader(imageBytes))
+		config, err := artworkimage.DecodeConfig(imageBytes)
 		if err != nil {
 			return nil, "", "", fmt.Errorf(
 				"decode artwork dimensions: %w",

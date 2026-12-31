@@ -3,7 +3,7 @@
 APP := kukicha
 CMD := ./cmd/kukicha
 BIN := dist/$(APP)
-# ICU development headers and libraries are required (Homebrew: icu4c).
+# Native build dependencies (Homebrew): icu4c and jpeg-turbo.
 TAGS ?= sqlite_fts5 sqlite_icu
 GO_TAGS := $(if $(strip $(TAGS)),-tags "$(TAGS)")
 AIR_VERSION := v1.67.4
